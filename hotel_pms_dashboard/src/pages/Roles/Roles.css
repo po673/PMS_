@@ -1,0 +1,123 @@
+.roles-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 16px;
+}
+
+.roles-list {
+  display: grid;
+  gap: 10px;
+}
+
+.role-card {
+  text-align: left;
+  border: 1px solid rgba(16, 22, 26, 0.06);
+  background: var(--white);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.role-card--active {
+  border-color: rgba(203, 161, 90, 0.5);
+  background: linear-gradient(135deg, rgba(203, 161, 90, 0.12), rgba(255,255,255,0.95));
+}
+
+.role-card p,
+.role-card span {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.role-detail-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.permission-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.permission-list span {
+  background: var(--porcelain-100);
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.form-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field span {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  border: 1px solid rgba(16, 22, 26, 0.08);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  background: var(--porcelain-50);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+
+.button--primary {
+  background: linear-gradient(135deg, var(--brass-400), var(--brass-600));
+  color: var(--ink-900);
+}
+
+.button--ghost {
+  background: rgba(16, 22, 26, 0.06);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 760px) {
+  .roles-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

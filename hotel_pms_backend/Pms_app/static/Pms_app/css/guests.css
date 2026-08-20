@@ -1,0 +1,256 @@
+.guest-table-card{
+    padding:25px;
+    border-radius:18px;
+    background:#fff;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.table-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.table-header h2{
+    font-size:24px;
+    margin-bottom:5px;
+}
+
+.table-header p{
+    color:#7b7b7b;
+    font-size:14px;
+}
+
+.table-actions{
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+
+.search-box{
+    width:250px;
+    height:42px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:0 15px;
+    outline:none;
+    transition:.3s;
+}
+
+.search-box:focus{
+    border-color:#5b7cff;
+    box-shadow:0 0 0 4px rgba(91,124,255,.15);
+}
+
+.add-btn{
+    height:42px;
+    border:none;
+    background:linear-gradient(135deg,#4f46e5,#6366f1);
+    color:#fff;
+    padding:0 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+    box-shadow:0 4px 12px rgba(79,70,229,0.25);
+}
+
+.add-btn:hover{
+    background:linear-gradient(135deg,#4338ca,#4f46e5);
+    transform:translateY(-2px);
+}
+
+.table-container{
+    overflow-x:auto;
+}
+
+.table-responsive-box {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+.custom-table{
+    width:100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.custom-table thead th{
+    background:#f8fafc;
+    padding:16px 18px;
+    font-size:12px;
+    font-weight:700;
+    color:#475569;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    text-align:left;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.custom-table tbody tr{
+    background:#fff;
+    transition: background-color 0.2s ease;
+}
+
+.custom-table tbody tr:hover{
+    background:#f8fafc;
+}
+
+.custom-table td{
+    padding:16px 18px;
+    font-size: 14px;
+    color: #334155;
+    vertical-align:middle;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.guest-info{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.guest-avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#6C63FF,#4F8BFF);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.orange{
+    background:linear-gradient(135deg,#ff8a00,#ff5e62);
+}
+
+.green{
+    background:linear-gradient(135deg,#00c853,#00b0ff);
+}
+
+.guest-info h4{
+    margin:0;
+    font-size:15px;
+}
+
+.guest-info span{
+    font-size:12px;
+    color:#777;
+}
+
+.stay-badge{
+    background:#eef3ff;
+    color:#4f6dff;
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:600;
+}
+
+.status{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.vip{
+    background:#dff8e7;
+    color:#0b8f44;
+}
+
+.regular{
+    background:#e8f0ff;
+    color:#2957ff;
+}
+
+.new{
+    background:#fff4db;
+    color:#d68a00;
+}
+
+.action-btn-cell {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.action-btn{
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    margin: 0;
+}
+
+.action-btn.view {
+    background: #e0e7ff !important;
+    color: #4338ca !important;
+}
+.action-btn.view:hover {
+    background: #c7d2fe !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(67, 56, 202, 0.2);
+}
+
+.action-btn.edit {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+}
+.action-btn.edit:hover {
+    background: #e2e8f0 !important;
+    color: #0f172a !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn.delete {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+}
+.action-btn.delete:hover {
+    background: #fca5a5 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(185, 28, 28, 0.2);
+}
+
+@media(max-width:768px){
+
+.table-header{
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+.table-actions{
+    width:100%;
+    flex-direction:column;
+}
+
+.search-box,
+.add-btn{
+    width:100%;
+}
+
+.custom-table td,
+.custom-table th{
+    white-space:nowrap;
+}
+
+}

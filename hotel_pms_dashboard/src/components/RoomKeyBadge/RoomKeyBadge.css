@@ -1,0 +1,76 @@
+.key-tag {
+  position: relative;
+  width: 78px;
+  padding: 20px 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+
+.key-tag:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* the "hole" a key fob is threaded through */
+.key-tag__ring {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  translate: -50% 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--porcelain-100);
+  border: 2.5px solid var(--ink-faint);
+}
+
+.key-tag__number {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.key-tag__status {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.key-tag--available {
+  border-color: var(--ok-100);
+}
+.key-tag--available .key-tag__ring {
+  border-color: var(--ok-500);
+}
+.key-tag--available .key-tag__status {
+  color: var(--ok-500);
+}
+
+.key-tag--occupied {
+  border-color: var(--danger-100);
+}
+.key-tag--occupied .key-tag__ring {
+  border-color: var(--danger-500);
+}
+.key-tag--occupied .key-tag__status {
+  color: var(--danger-500);
+}
+
+.key-tag--cleaning {
+  border-color: var(--warn-100);
+}
+.key-tag--cleaning .key-tag__ring {
+  border-color: var(--warn-500);
+}
+.key-tag--cleaning .key-tag__status {
+  color: var(--warn-500);
+}

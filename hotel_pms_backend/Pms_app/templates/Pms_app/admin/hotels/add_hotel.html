@@ -1,0 +1,384 @@
+{% extends 'Pms_app/admin/base.html' %}
+{% load static %}
+
+{% block title %}Add Hotel | Admin Portal{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'Pms_app/css/add_hotel.css' %}?v=12">
+{% endblock %}
+
+{% block header_title %}Add New Hotel{% endblock %}
+
+{% block content %}
+
+<div class="hotel-form-wrapper">
+
+    <!-- PAGE HEADER -->
+    <div class="page-title">
+        <div>
+            <span class="page-label">HOTEL MANAGEMENT</span>
+            <h2>Add New Hotel</h2>
+            <p>Complete property registration, admin credentials, facilities & PMS settings.</p>
+        </div>
+
+        <a href="{% url 'admin-hotels' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Hotels
+        </a>
+    </div>
+
+    <form method="POST" action="{% url 'add_hotel' %}" enctype="multipart/form-data" id="addHotelForm">
+        {% csrf_token %}
+
+        <!-- ================= 1. HOTEL INFORMATION ================= -->
+        <div class="form-card">
+            <div class="card-title">
+                <div class="section-icon">
+                    <i class="fas fa-hotel"></i>
+                </div>
+                <div>
+                    <h3>Hotel Information</h3>
+                    <p>Basic property identity, registration code, and category</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Hotel Name <span>*</span></label>
+                    <input type="text" id="hotel_name" name="hotel_name" class="form-control"
+                        placeholder="e.g. Grand Palace Hotel & Resort" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Hotel Registration Code <span>*</span></label>
+                    <input type="text" id="hotel_registration_code" name="hotel_registration_code" class="form-control"
+                        placeholder="e.g. GPH-001" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Hotel Type <span>*</span></label>
+                    <select id="hotel_type" name="hotel_type" class="form-control" required>
+                        <option value="luxury" selected>Luxury</option>
+                        <option value="budget">Budget</option>
+                        <option value="business">Business</option>
+                        <option value="resort">Resort</option>
+                        <option value="boutique">Boutique</option>
+                        <option value="hostel">Hostel</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Star Rating</label>
+                    <input type="number" id="star_rating" name="star_rating" class="form-control" placeholder="e.g. 5"
+                        min="1" max="5">
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 2. CONTACT INFORMATION ================= -->
+        <div class="form-card">
+            <div class="card-title">
+                <div class="section-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <div>
+                    <h3>Contact Information</h3>
+                    <p>Official communication details and website</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Official Email <span>*</span></label>
+                    <input type="email" id="official_email" name="official_email" class="form-control"
+                        placeholder="info@grandpalace.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Primary Phone Number <span>*</span></label>
+                    <input type="tel" id="primary_phone_number" name="primary_phone_number" class="form-control"
+                        placeholder="+91 98765 43210" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Alternate Phone Number</label>
+                    <input type="tel" id="alternate_phone_number" name="alternate_phone_number" class="form-control"
+                        placeholder="+91 44 2345 6789">
+                </div>
+
+                <div class="form-group">
+                    <label>Official Website</label>
+                    <input type="url" id="official_website" name="official_website" class="form-control"
+                        placeholder="https://www.grandpalace.com">
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 3. LOCATION DETAILS ================= -->
+        <div class="form-card">
+            <div class="card-title">
+                <div class="section-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                    <h3>Location & Address Details</h3>
+                    <p>Property address, city, state, country and PIN code</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group form-grid-full">
+                    <label>Address Line 1 <span>*</span></label>
+                    <input type="text" id="address_line_1" name="address_line_1" class="form-control"
+                        placeholder="Street address, building name" required>
+                </div>
+
+                <div class="form-group form-grid-full">
+                    <label>Address Line 2</label>
+                    <input type="text" id="address_line_2" name="address_line_2" class="form-control"
+                        placeholder="Landmark or area">
+                </div>
+
+                <div class="form-group">
+                    <label>City <span>*</span></label>
+                    <input type="text" id="city" name="city" class="form-control" placeholder="e.g. Chennai" required>
+                </div>
+
+                <div class="form-group">
+                    <label>State <span>*</span></label>
+                    <input type="text" id="state" name="state" class="form-control" placeholder="e.g. Tamil Nadu"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Country <span>*</span></label>
+                    <input type="text" id="country" name="country" class="form-control" value="India" required>
+                </div>
+
+                <div class="form-group">
+                    <label>PIN Code / Postal Code <span>*</span></label>
+                    <input type="text" id="pin_code" name="pin_code" class="form-control" placeholder="600001" required>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 4. MANAGEMENT & STAFF DETAILS ================= -->
+        <div class="form-card">
+            <div class="card-title">
+                <div class="section-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div>
+                    <h3>Management & Staff Details</h3>
+                    <p>General manager and desk management details</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>General Manager Name <span>*</span></label>
+                    <input type="text" id="general_manager_name" name="general_manager_name" class="form-control"
+                        placeholder="e.g. Rajesh Sharma" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Manager Email</label>
+                    <input type="email" id="manager_email" name="manager_email" class="form-control"
+                        placeholder="manager@grandpalace.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Manager Phone</label>
+                    <input type="tel" id="manager_phone" name="manager_phone" class="form-control"
+                        placeholder="+91 98765 11223">
+                </div>
+
+                <div class="form-group">
+                    <label>Front Desk Number</label>
+                    <input type="tel" id="front_desk_number" name="front_desk_number" class="form-control"
+                        placeholder="+91 44 2888 9999">
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 5. HOTEL CONFIGURATION & PMS SETTINGS ================= -->
+        <div class="form-card">
+            <div class="card-title">
+                <div class="section-icon">
+                    <i class="fas fa-sliders-h"></i>
+                </div>
+                <div>
+                    <h3>Hotel Configuration & PMS Settings</h3>
+                    <p>Rooms, floors, tax numbers, currency and check-in times</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Total Rooms <span>*</span></label>
+                    <input type="number" id="total_rooms" name="total_rooms" class="form-control" placeholder="e.g. 120"
+                        min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Floors <span>*</span></label>
+                    <input type="number" id="total_floors" name="total_floors" class="form-control" placeholder="e.g. 5"
+                        min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Standard Check-In Time <span>*</span></label>
+                    <input type="time" id="standard_check_in_time" name="standard_check_in_time" class="form-control"
+                        value="14:00" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Standard Check-Out Time <span>*</span></label>
+                    <input type="time" id="standard_check_out_time" name="standard_check_out_time" class="form-control"
+                        value="11:00" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Default Currency</label>
+                    <input type="text" id="default_currency" name="default_currency" class="form-control" value="INR">
+                </div>
+
+                <div class="form-group">
+                    <label>GST / Tax Registration Number</label>
+                    <input type="text" id="gst_tax_registration_number" name="gst_tax_registration_number"
+                        class="form-control" placeholder="e.g. 33AAAAA0000A1Z5">
+                </div>
+
+                <div class="form-group">
+                    <label>Applicable Tax (%)</label>
+                    <div class="input-with-suffix">
+                        <input type="number" id="applicable_tax" name="applicable_tax" class="form-control"
+                            placeholder="18" min="0" max="100" step="0.01" value="18.00">
+                        <span>%</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Property Status</label>
+                    <select id="property_status" name="property_status" class="form-control">
+                        <option value="active" selected>Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="under_maintenance">Under Maintenance</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= FORM BUTTONS ================= -->
+        <div class="form-buttons">
+            <a href="{% url 'admin-hotels' %}" class="btn btn-light">Cancel</a>
+            <button type="reset" class="btn btn-reset">Reset</button>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-check"></i> Save & Register Hotel
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+    function generateAutoUsername() {
+        const hName = document.getElementById("hotel_name").value.trim();
+        const code = document.getElementById("hotel_registration_code").value.trim();
+        const rand = Math.floor(100 + Math.random() * 900);
+        let prefix = "admin";
+        if (code) {
+            prefix = code.toLowerCase().replace(/[^a-z0-9]/g, "");
+        } else if (hName) {
+            prefix = hName.toLowerCase().split(" ")[0].replace(/[^a-z0-9]/g, "");
+        }
+        document.getElementById("admin_username").value = `admin_${prefix}_${rand}`;
+    }
+
+    function generateAutoPassword() {
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+        let pass = "";
+        for (let i = 0; i < 10; i++) {
+            pass += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        const passInput = document.getElementById("admin_password");
+        passInput.type = "text";
+        passInput.value = pass;
+        const eyeIcon = document.getElementById("passEyeIcon");
+        if (eyeIcon) {
+            eyeIcon.classList.remove("fa-eye");
+            eyeIcon.classList.add("fa-eye-slash");
+        }
+    }
+
+    function toggleAdminPass() {
+        const passInput = document.getElementById("admin_password");
+        const eyeIcon = document.getElementById("passEyeIcon");
+        if (passInput.type === "password") {
+            passInput.type = "text";
+            eyeIcon.classList.remove("fa-eye");
+            eyeIcon.classList.add("fa-eye-slash");
+        } else {
+            passInput.type = "password";
+            eyeIcon.classList.remove("fa-eye-slash");
+            eyeIcon.classList.add("fa-eye");
+        }
+    }
+
+    function handleSaveHotel() {
+        const name = document.getElementById("hotel_name").value;
+        const code = document.getElementById("hotel_code").value;
+        const type = document.getElementById("hotel_type").value;
+        const stars = document.getElementById("star_rating").value;
+        const desc = document.getElementById("description").value;
+        const email = document.getElementById("email").value;
+        const username = document.getElementById("admin_username").value;
+        const password = document.getElementById("admin_password").value;
+        const phone = document.getElementById("phone").value;
+        const state = document.getElementById("state").value;
+        const country = document.getElementById("country").value;
+        const city = document.getElementById("city").value;
+        const manager = document.getElementById("manager_name").value;
+        const rooms = document.getElementById("total_rooms").value;
+        const floors = document.getElementById("floors").value;
+        const checkIn = document.getElementById("check_in").value;
+        const checkOut = document.getElementById("check_out").value;
+        const gst = document.getElementById("gst_number").value;
+        const status = document.getElementById("status").value;
+
+        let savedHotels = JSON.parse(localStorage.getItem("pms_registered_hotels")) || [];
+
+        const newHotel = {
+            id: Date.now(),
+            name: name,
+            code: code,
+            type: type || "Luxury Hotel",
+            stars: stars ? `${stars} Stars` : "4 Stars",
+            desc: desc || "Newly registered property.",
+            email: email,
+            username: username,
+            password: password,
+            phone: phone,
+            city: city,
+            state: state || "Tamil Nadu",
+            country: country || "India",
+            manager: manager || "Rajesh Sharma",
+            rooms: rooms,
+            floors: floors || 4,
+            timing: `${checkIn || '14:00'} Check-In / ${checkOut || '11:00'} Check-Out`,
+            gst: gst || "33AAAAA0000A1Z5",
+            status: status
+        };
+
+        savedHotels.push(newHotel);
+        localStorage.setItem("pms_registered_hotels", JSON.stringify(savedHotels));
+
+        alert(`Hotel "${name}" successfully registered! Redirecting to Hotels directory...`);
+        window.location.href = "{% url 'admin-hotels' %}";
+    }
+</script>
+
+{% endblock %}

@@ -1,0 +1,143 @@
+{% extends 'Pms_app/admin/base.html' %}
+{% load static %}
+
+{% block title %}Add Expense | Admin Portal{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'Pms_app/css/add_room_category.css' %}?v=1">
+{% endblock %}
+
+{% block header_title %}Expense Management{% endblock %}
+
+{% block content %}
+
+<div class="category-form-container">
+
+    <!-- Page Header -->
+    <div class="page-title">
+        <div>
+            <h2>Add New Expense</h2>
+            <p>Record property operating expenses, vendor payments, maintenance and utility bills.</p>
+        </div>
+
+        <a href="{% url 'admin-expenses' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Expenses
+        </a>
+    </div>
+
+    <form method="POST" action="{% url 'add-expense' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- ================= Primary Expense Details ================= -->
+        <div class="form-card">
+            <div class="card-title">
+                <span>💸</span>
+                <h3>Expense Information</h3>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Select Hotel</label>
+                    <select name="hotel" class="form-control">
+                        <option value="">Choose Hotel</option>
+                        {% for h in hotels %}
+                        <option value="{{ h.id }}" {% if forloop.first %}selected{% endif %}>{{ h.hotel_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Expense Category</label>
+                    <select name="category" class="form-control" required>
+                        <option value="">Select Category</option>
+                        <option value="Electricity" selected>⚡ Electricity</option>
+                        <option value="Maintenance">🛠️ Maintenance & Repairs</option>
+                        <option value="Utilities">💡 Utilities & Bills</option>
+                        <option value="Housekeeping">🧹 Housekeeping Supplies</option>
+                        <option value="Food & Beverage">🍽️ Food & Beverage</option>
+                        <option value="Salaries">💰 Staff Salaries</option>
+                        <option value="Marketing">📢 Marketing</option>
+                        <option value="Other">📦 Miscellaneous / Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Expense Title / Reference</label>
+                    <input type="text" name="title" class="form-control" placeholder="e.g. Monthly EB Bill" value="Monthly EB Bill" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" name="amount" class="form-control" placeholder="e.g. 25000" value="25000" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Expense Date</label>
+                    <input type="date" name="date" class="form-control" value="2026-08-18" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select name="payment_method" class="form-control" required>
+                        <option value="Bank" selected>🏦 Bank</option>
+                        <option value="Cash">💵 Cash</option>
+                        <option value="Card">💳 Card</option>
+                        <option value="UPI">📱 UPI</option>
+                        <option value="Cheque">📜 Cheque</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Paid By</label>
+                    <input type="text" name="paid_by" class="form-control" placeholder="e.g. Manager" value="Manager">
+                </div>
+
+                <div class="form-group">
+                    <label>Bill / Invoice No</label>
+                    <input type="text" name="bill_invoice_no" class="form-control" placeholder="e.g. EB12345" value="EB12345">
+                </div>
+
+                <div class="form-group form-grid-full">
+                    <label>Expense Notes & Details</label>
+                    <textarea name="notes" class="form-control" rows="3" placeholder="Notes e.g. July electricity bill">July electricity bill</textarea>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================= Attachments & Status ================= -->
+        <div class="form-card">
+            <div class="card-title">
+                <span>📑</span>
+                <h3>Receipt & Status</h3>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Payment Status</label>
+                    <select name="status" class="form-control" required>
+                        <option value="Paid" selected>Paid</option>
+                        <option value="Pending">Pending Approval</option>
+                        <option value="Unpaid">Unpaid Invoice</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Receipt Upload (Bill Image/PDF)</label>
+                    <input type="file" name="receipt_file" class="form-control" accept=".pdf,.png,.jpg,.jpeg">
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= Form Buttons ================= -->
+        <div class="form-buttons">
+            <a href="{% url 'admin-expenses' %}" class="btn btn-light">Cancel</a>
+            <button type="submit" class="btn btn-primary">Save Expense</button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,424 @@
+{% extends 'Pms_app/admin/base.html' %}
+{% load static %}
+
+{% block title %}Roles & Permissions | Admin Portal{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'Pms_app/css/roles_permissions.css' %}?v=9">
+<style>
+    /* Professional Admin Dashboard Table & Horizontal Scrolling Container */
+    .table-responsive-wrapper {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        max-height: 600px;
+        overflow-x: auto;
+        overflow-y: auto;
+        border-radius: 16px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+        margin-top: 16px;
+        box-sizing: border-box;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Beautiful Visible Scrollbars */
+    .table-responsive-wrapper::-webkit-scrollbar {
+        height: 8px;
+        width: 8px;
+    }
+
+    .table-responsive-wrapper::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 6px;
+    }
+
+    .table-responsive-wrapper::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 6px;
+        border: 2px solid #f1f5f9;
+    }
+
+    .table-responsive-wrapper::-webkit-scrollbar-thumb:hover {
+        background: #4f46e5;
+    }
+
+    .roles-table {
+        width: 100%;
+        min-width: 1100px;
+        border-collapse: collapse;
+        font-family: inherit;
+        background: #fff;
+    }
+
+    .roles-table th {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #f8fafc;
+        color: #475569;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        padding: 14px 18px;
+        border-bottom: 1.5px solid #e2e8f0;
+        white-space: nowrap;
+        text-align: left;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .roles-table td {
+        padding: 14px 18px;
+        font-size: 13.5px;
+        color: #334155;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    .roles-table tbody tr:hover {
+        background-color: #f8fafc;
+        transition: background-color 0.15s ease-in-out;
+    }
+
+    .roles-table td.text-center {
+        text-align: center !important;
+        white-space: nowrap;
+    }
+
+    /* Action Button Group & Icons */
+    .action-btn-group {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .action-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        flex-shrink: 0;
+    }
+
+    .action-btn.view-btn {
+        background: #e0e7ff;
+        color: #4338ca;
+    }
+
+    .action-btn.view-btn:hover {
+        background: #c7d2fe;
+        color: #3730a3;
+        transform: translateY(-1px);
+    }
+
+    .action-btn.edit-btn {
+        background: #e0f2fe;
+        color: #0369a1;
+    }
+
+    .action-btn.edit-btn:hover {
+        background: #bae6fd;
+        color: #075985;
+        transform: translateY(-1px);
+    }
+
+    .action-btn.delete-btn {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .action-btn.delete-btn:hover {
+        background: #fecaca;
+        color: #991b1b;
+        transform: translateY(-1px);
+    }
+
+    .text-center {
+        text-align: center !important;
+    }
+
+    .modal-backdrop {
+        position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+        background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px);
+        display: none; align-items: center; justify-content: center; z-index: 9999;
+    }
+    .modal-box {
+        background: #fff; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto;
+        border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    }
+    .perm-badge { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; margin: 2px; }
+    .cat-badge { display: inline-block; background: #f1f5f9; color: #334155; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; margin: 2px; border: 1px solid #cbd5e1; }
+    .detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-label { font-size: 13px; font-weight: 700; color: #64748b; }
+    .detail-val { font-size: 14px; font-weight: 600; color: #0f172a; }
+</style>
+{% endblock %}
+
+{% block header_title %}Roles & Permissions Management{% endblock %}
+
+{% block content %}
+<div class="roles-container">
+
+    <!-- Header Section -->
+    <div class="page-header-action" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+        <div>
+            <h2>Staff Roles & Security Permissions</h2>
+            <p>View defined access levels, role category scopes, and system module permissions.</p>
+        </div>
+        <a href="{% url 'add-staff-roles' %}" class="btn btn-primary" style="padding:10px 20px; background:#4f46e5; color:#fff; text-decoration:none; border-radius:10px; font-weight:700; display:inline-flex; align-items:center; gap:8px;">
+            <i class="fas fa-plus"></i> + Add New Staff Role
+        </a>
+    </div>
+
+    <!-- 1ST: ROLES & PERMISSIONS DIRECTORY TABLE -->
+    <div class="card" style="background:#fff; padding:24px; border-radius:16px; box-shadow:0 4px 12px rgba(0,0,0,0.05);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <div>
+                <h3 style="margin:0; font-size:18px; font-weight:800; color:#0f172a;"><i class="fas fa-list-alt" style="color:#4f46e5; margin-right:6px;"></i> Database System Roles</h3>
+                <p style="margin:4px 0 0 0; font-size:13px; color:#64748b;">Overview of all configured roles and assigned room category scopes.</p>
+            </div>
+            <input type="text" id="roleSearchInput" placeholder="Search role, code, or department..." style="padding:8px 14px; border-radius:8px; border:1px solid #cbd5e1; width:260px; font-size:13px;">
+        </div>
+
+        <div class="table-responsive-wrapper">
+            <table class="roles-table">
+                <thead>
+                    <tr>
+                        <th>Role Name & Code</th>
+                        <th>Hotel Property</th>
+                        <th>Category Group</th>
+                        <th>Assigned Room Categories</th>
+                        <th>Configured Permissions</th>
+                        <th>Description</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="rolesTableBody">
+                    {% for r in db_roles %}
+                    <tr>
+                        <td>
+                            <strong>{{ r.role_name }}</strong>
+                            <br>
+                            <code style="color:#64748b; font-size:12px; background:#f1f5f9; padding:2px 6px; border-radius:4px;">{{ r.role_code }}</code>
+                        </td>
+                        <td><strong><i class="fas fa-hotel" style="color:#4338ca; margin-right:4px;"></i> {{ r.hotel.hotel_name|default:"Grand Palace Hotel" }}</strong></td>
+                        <td><span class="badge badge-success" style="text-transform:capitalize; background:#dcfce7; color:#15803d; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:700;">{{ r.category_group }}</span></td>
+                        <td>
+                            {% for cat in r.assigned_room_categories.all %}
+                            <span class="cat-badge"><i class="fas fa-bed"></i> {{ cat.category_name }}</span>
+                            {% empty %}
+                            <span style="color:#94a3b8; font-size:12px;">All Room Categories</span>
+                            {% endfor %}
+                        </td>
+                        <td>
+                            {% for perm in r.permissions %}
+                            <span class="perm-badge"><i class="fas fa-check"></i> {{ perm }}</span>
+                            {% empty %}
+                            <span style="color:#94a3b8; font-size:12px;">Standard Access</span>
+                            {% endfor %}
+                        </td>
+                        <td><small style="color:#475569; font-weight:500;">{{ r.description|default:"No description provided" }}</small></td>
+                        <td class="text-center">
+                            <div class="action-btn-group">
+                                <button type="button" class="action-btn view-btn" onclick="openViewRoleModal({{ r.id }})" title="View Role Details"><i class="fas fa-eye"></i></button>
+                                <button type="button" class="action-btn edit-btn" onclick="openEditRoleModal({{ r.id }})" title="Edit Role"><i class="fas fa-edit"></i></button>
+                                <button type="button" class="action-btn delete-btn" onclick="openDeleteRoleModal({{ r.id }})" title="Delete Role"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" style="text-align:center; color:#64748b; padding:24px;">No system roles configured yet. Click "+ Add New Staff Role" to define one.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- VIEW ROLE DETAILS MODAL POPUP -->
+<div class="modal-backdrop" id="viewRoleModal">
+    <div class="modal-box">
+        <div style="padding:20px 26px; background:#f8fafc; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="margin:0; font-size:18px; font-weight:800; color:#1e293b;"><i class="fas fa-user-shield" style="color:#4f46e5; margin-right:6px;"></i> Role & Permission Profile</h3>
+            <button type="button" style="background:none; border:none; font-size:22px; color:#94a3b8; cursor:pointer;" onclick="closeViewRoleModal()">&times;</button>
+        </div>
+        <div style="padding:24px; display:flex; flex-direction:column; gap:12px;">
+            <div class="detail-row"><span class="detail-label">Role Title</span><span class="detail-val" id="viewRoleTitle"></span></div>
+            <div class="detail-row"><span class="detail-label">Role Code</span><span class="detail-val" id="viewRoleCode"></span></div>
+            <div class="detail-row"><span class="detail-label">Hotel Property</span><span class="detail-val" id="viewRoleHotel"></span></div>
+            <div class="detail-row"><span class="detail-label">Category Group</span><span class="detail-val" id="viewRoleGroup" style="text-transform:capitalize;"></span></div>
+            <div class="detail-row"><span class="detail-label">Role Overview</span><span class="detail-val" id="viewRoleDesc" style="max-width:60%; text-align:right;"></span></div>
+        </div>
+        <div style="padding:16px 24px; background:#f8fafc; border-top:1px solid #e2e8f0; display:flex; justify-content:flex-end;">
+            <button type="button" style="padding:10px 20px; background:#4f46e5; color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer;" onclick="closeViewRoleModal()">Close Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- EDIT ROLE MODAL POPUP -->
+<div class="modal-backdrop" id="editRoleModal">
+    <div class="modal-box">
+        <form id="editRoleForm" method="POST" action="">
+            {% csrf_token %}
+            <div style="padding:20px 26px; background:#f8fafc; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0; font-size:18px; font-weight:800; color:#1e293b;"><i class="fas fa-edit" style="color:#4f46e5; margin-right:6px;"></i> Edit Staff Security Role</h3>
+                <button type="button" style="background:none; border:none; font-size:22px; color:#94a3b8; cursor:pointer;" onclick="closeEditRoleModal()">&times;</button>
+            </div>
+            <div style="padding:24px; display:flex; flex-direction:column; gap:14px;">
+                <div>
+                    <label style="font-size:12px; font-weight:700; color:#475569; display:block; margin-bottom:6px;">Role Name *</label>
+                    <input type="text" name="role_name" id="editRoleName" class="form-control" style="width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1;" required>
+                </div>
+                <div>
+                    <label style="font-size:12px; font-weight:700; color:#475569; display:block; margin-bottom:6px;">Role Code *</label>
+                    <input type="text" name="role_code" id="editRoleCode" class="form-control" style="width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1;" required>
+                </div>
+                <div>
+                    <label style="font-size:12px; font-weight:700; color:#475569; display:block; margin-bottom:6px;">Category Group</label>
+                    <select name="category_group" id="editRoleGroup" class="form-control" style="width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1;">
+                        <option value="administration">Executive & Administration</option>
+                        <option value="management">Hotel Management</option>
+                        <option value="reception">Front Desk & Reception</option>
+                        <option value="housekeeping">Housekeeping & Maintenance</option>
+                        <option value="finance">Finance & Billing</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="font-size:12px; font-weight:700; color:#475569; display:block; margin-bottom:6px;">Assigned Categories</label>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px;" id="editRoleCategoriesContainer">
+                        {% for cat in categories %}
+                        <label style="font-size:12px; color:#334155;"><input type="checkbox" name="assigned_room_categories" value="{{ cat.id }}"> {{ cat.category_name }}</label>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div>
+                    <label style="font-size:12px; font-weight:700; color:#475569; display:block; margin-bottom:6px;">Role Overview</label>
+                    <textarea name="description" id="editRoleDesc" class="form-control" rows="3" style="width:100%; padding:10px; border-radius:8px; border:1px solid #cbd5e1;"></textarea>
+                </div>
+            </div>
+            <div style="padding:16px 24px; background:#f8fafc; border-top:1px solid #e2e8f0; display:flex; justify-content:flex-end; gap:12px;">
+                <button type="button" style="padding:10px 18px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; cursor:pointer;" onclick="closeEditRoleModal()">Cancel</button>
+                <button type="submit" style="padding:10px 18px; border-radius:8px; background:#4f46e5; color:#fff; border:none; font-weight:700; cursor:pointer;"><i class="fas fa-save"></i> Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- DELETE ROLE POPUP CONFIRMATION MODAL -->
+<div class="modal-backdrop" id="deleteRoleModal">
+    <div class="modal-box" style="max-width:440px; text-align:center; padding:24px;">
+        <form id="deleteRoleForm" method="POST" action="">
+            {% csrf_token %}
+            <div style="font-size:44px; color:#ef4444; margin-bottom:12px;"><i class="fas fa-exclamation-triangle"></i></div>
+            <h3 style="margin:0 0 8px 0; font-size:20px; font-weight:800; color:#0f172a;">Delete Staff Role?</h3>
+            <p style="font-size:14px; color:#64748b; margin-bottom:16px;">
+                Are you sure you want to delete role <strong id="deleteRoleName" style="color:#0f172a;"></strong> (<code id="deleteRoleCode" style="color:#4f46e5;"></code>)? This will remove access permissions for this role.
+            </p>
+            <div style="display:flex; justify-content:center; gap:12px; margin-top:20px;">
+                <button type="button" style="padding:10px 20px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-weight:600; cursor:pointer;" onclick="closeDeleteRoleModal()">Close</button>
+                <button type="submit" style="padding:10px 20px; border-radius:8px; background:#ef4444; color:#fff; border:none; font-weight:700; cursor:pointer;"><i class="fas fa-trash-alt"></i> Delete Role</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const DB_ROLES = {
+        {% for r in db_roles %}
+        "{{ r.id }}": {
+            id: {{ r.id }},
+            name: "{{ r.role_name|escapejs }}",
+            code: "{{ r.role_code|escapejs }}",
+            hotel: "{{ r.hotel.hotel_name|default:'Grand Palace Hotel'|escapejs }}",
+            hotelId: "{{ r.hotel.id|default:'' }}",
+            group: "{{ r.category_group|escapejs }}",
+            desc: "{{ r.description|default:''|escapejs }}",
+            assigned_categories: [{% for c in r.assigned_room_categories.all %}{{ c.id }}{% if not forloop.last %}, {% endif %}{% endfor %}],
+            permissions: [{% for p in r.permissions %}"{{ p|escapejs }}"{% if not forloop.last %}, {% endif %}{% endfor %}]
+        }{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    };
+
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const searchInput = document.getElementById("roleSearchInput");
+        if (searchInput) {
+            searchInput.addEventListener("keyup", function () {
+                const q = this.value.toLowerCase().trim();
+                const rows = document.querySelectorAll("#rolesTableBody tr");
+                rows.forEach(r => {
+                    const text = r.innerText.toLowerCase();
+                    r.style.display = (!q || text.includes(q)) ? "" : "none";
+                });
+            });
+        }
+    });
+
+    function openViewRoleModal(id) {
+        const r = DB_ROLES[id];
+        if (!r) return;
+        document.getElementById("viewRoleTitle").innerText = r.name || "-";
+        document.getElementById("viewRoleCode").innerText = r.code || "-";
+        document.getElementById("viewRoleHotel").innerText = r.hotel || "-";
+        document.getElementById("viewRoleGroup").innerText = r.group || "-";
+        document.getElementById("viewRoleDesc").innerText = r.desc || "None";
+
+        document.getElementById("viewRoleModal").style.display = "flex";
+    }
+    function closeViewRoleModal() {
+        document.getElementById("viewRoleModal").style.display = "none";
+    }
+
+    function openEditRoleModal(id) {
+        const r = DB_ROLES[id];
+        if (!r) return;
+        document.getElementById("editRoleForm").action = "/api/edit-staff-role/" + id + "/";
+        document.getElementById("editRoleName").value = r.name || "";
+        document.getElementById("editRoleCode").value = r.code || "";
+        if (r.group) document.getElementById("editRoleGroup").value = r.group;
+        document.getElementById("editRoleDesc").value = r.desc || "";
+
+        // uncheck all category checkboxes then check assigned ones
+        const checkboxes = document.querySelectorAll('#editRoleCategoriesContainer input[name="assigned_room_categories"]');
+        checkboxes.forEach(cb => cb.checked = false);
+        if (Array.isArray(r.assigned_categories)) {
+            checkboxes.forEach(cb => {
+                if (r.assigned_categories.indexOf(parseInt(cb.value)) !== -1) cb.checked = true;
+            });
+        }
+
+        document.getElementById("editRoleModal").style.display = "flex";
+    }
+    function closeEditRoleModal() {
+        document.getElementById("editRoleModal").style.display = "none";
+    }
+
+    function openDeleteRoleModal(id) {
+        const r = DB_ROLES[id];
+        if (!r) return;
+        document.getElementById("deleteRoleForm").action = "/api/delete-staff-role/" + id + "/";
+        document.getElementById("deleteRoleName").innerText = r.name || "Role";
+        document.getElementById("deleteRoleCode").innerText = r.code || "";
+
+        document.getElementById("deleteRoleModal").style.display = "flex";
+    }
+    function closeDeleteRoleModal() {
+        document.getElementById("deleteRoleModal").style.display = "none";
+    }
+</script>
+{% endblock %}

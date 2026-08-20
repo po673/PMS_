@@ -1,0 +1,334 @@
+/* ===========================================
+   ROOM CATEGORIES STYLING (Admin Portal)
+=========================================== */
+
+/* Main Container */
+.category-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+}
+
+/* Page Header */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 16px;
+    margin-bottom: 4px;
+}
+
+.page-header h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color:white;
+    margin-bottom: 4px;
+    letter-spacing: -0.5px;
+}
+
+.page-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Card Wrapper Container */
+.card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 16px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 18px;
+    width: 100%;
+}
+
+.table-header h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 4px;
+    white-space: nowrap;
+}
+
+.table-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.table-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+.hotel-select {
+    display: inline-block;
+    min-width: 210px;
+    padding: 11px 16px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+    color: #1e293b;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    outline: none;
+    transition: all 0.25s ease;
+    margin: 0;
+}
+
+.hotel-select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #ffffff !important;
+    padding: 11px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    transition: all 0.25s ease;
+    margin: 0;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #4338ca, #4f46e5);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.38);
+}
+
+/* Toolbar (Search & Filter Inputs Aligned Inside Section) */
+.table-toolbar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 16px;
+    align-items: center;
+    background-color: #f8fafc;
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid #f1f5f9;
+}
+
+.search-box-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.table-toolbar .form-control {
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e293b;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.table-toolbar .search-box-wrapper .form-control {
+    padding-left: 38px;
+}
+
+.table-toolbar .form-control:focus {
+    border-color: #6366f1;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+/* Table Container */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.rooms-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.rooms-table thead {
+    background-color: #f8fafc;
+}
+
+.rooms-table th {
+    padding: 16px 18px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.rooms-table td {
+    padding: 16px 18px;
+    font-size: 14px;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.rooms-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.rooms-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.rooms-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.rooms-table strong {
+    color: #0f172a;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Badges */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.badge.success,
+.badge-success {
+    background: #dcfce7 !important;
+    color: #15803d !important;
+}
+
+.badge.warning,
+.badge-warning {
+    background: #fef3c7 !important;
+    color: #b45309 !important;
+}
+
+.badge.danger,
+.badge-danger {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+}
+
+.badge.info,
+.badge-info {
+    background: #e0f2fe !important;
+    color: #0369a1 !important;
+}
+
+/* Action Buttons */
+.action-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333333;
+    transition: all 0.2s ease;
+    margin-right: 6px;
+    display: inline-flex;
+    background-color: rgb(181, 181, 181);
+    align-items: center;
+    gap: 6px;
+}
+
+.action-btn:last-child {
+    margin-right: 0;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+
+
+/* Buttons */
+.btn {
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s ease;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1024px) {
+    .table-toolbar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .table-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .table-header-actions {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .hotel-select {
+        flex: 1;
+    }
+
+    .table-toolbar {
+        grid-template-columns: 1fr;
+    }
+}

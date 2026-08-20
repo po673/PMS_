@@ -1,0 +1,532 @@
+{% extends 'Pms_app/admin/base.html' %}
+{% load static %}
+
+{% block title %}Admin Profile | Admin Portal{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-page {
+        width: 100%;
+        max-width: 1300px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    /* Hero Header Card */
+    .profile-hero {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        border-radius: 20px;
+        padding: 32px;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+        flex-wrap: wrap;
+    }
+
+    .hero-left-content {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .hero-avatar-wrapper {
+        position: relative;
+        width: 90px;
+        height: 90px;
+    }
+
+    .hero-avatar {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        color: #ffffff;
+        font-size: 36px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 4px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+    }
+
+    .hero-avatar-img {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-user-details h1 {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 800;
+        color: #ffffff;
+    }
+
+    .hero-user-details p {
+        margin: 6px 0 0 0;
+        color: #cbd5e1;
+        font-size: 14px;
+    }
+
+    .hero-badges-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    .badge-chip {
+        background: rgba(99, 102, 241, 0.25);
+        color: #c7d2fe;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        border: 1px solid rgba(129, 140, 248, 0.35);
+    }
+
+    /* Top Action Edit Button */
+    .open-edit-modal-btn {
+        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        color: #ffffff;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+        transition: all 0.25s ease;
+    }
+
+    .open-edit-modal-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(79, 70, 229, 0.45);
+    }
+
+    /* Cards Layout */
+    .profile-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .info-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 5px 20px rgba(15, 23, 42, 0.03);
+    }
+
+    .card-header-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 16px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .card-header-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: #eef2ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    .card-header-bar h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 800;
+        color: #1e293b;
+    }
+
+    .data-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #f8fafc;
+    }
+
+    .data-row:last-child {
+        border-bottom: none;
+    }
+
+    .data-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .data-value {
+        font-size: 15px;
+        font-weight: 600;
+        color: #0f172a;
+        text-align: right;
+    }
+
+    .status-badge-active {
+        background: #dcfce7;
+        color: #15803d;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    /* Modal Dialog Popup */
+    .profile-modal-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(4px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+    }
+
+    .profile-modal-backdrop.active {
+        display: flex;
+    }
+
+    .modal-box {
+        background: #ffffff;
+        width: 100%;
+        max-width: 650px;
+        border-radius: 20px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        overflow: hidden;
+        animation: modalFadeIn 0.25s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+        from {
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .modal-box-header {
+        padding: 20px 28px;
+        background: #f8fafc;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .modal-box-header h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 800;
+        color: #1e293b;
+    }
+
+    .modal-close-btn {
+        background: none;
+        border: none;
+        font-size: 24px;
+        color: #94a3b8;
+        cursor: pointer;
+    }
+
+    .modal-close-btn:hover {
+        color: #0f172a;
+    }
+
+    .modal-box-body {
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        max-height: 75vh;
+        overflow-y: auto;
+    }
+
+    .form-group-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .form-field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .form-field-group label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #475569;
+    }
+
+    .modal-input {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 10px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        font-size: 14px;
+        color: #1e293b;
+        box-sizing: border-box;
+        outline: none;
+        transition: all 0.2s ease;
+    }
+
+    .modal-input:focus {
+        border-color: #6366f1;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+    }
+
+    .modal-box-footer {
+        padding: 18px 28px;
+        background: #f8fafc;
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+        .profile-cards-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block header_title %}User Profile Overview{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+
+    <!-- ================= Real-Time Profile Hero Header ================= -->
+    <div class="profile-hero">
+        <div class="hero-left-content">
+            <div class="hero-avatar-wrapper">
+                <div class="hero-avatar" id="avatarDisplay">A</div>
+            </div>
+            <div class="hero-user-details">
+                <h1 id="dispFullName">Administrator Manager</h1>
+                <p id="dispEmail">admin@grandhotel.com • Joined January 2024</p>
+                <div class="hero-badges-row">
+                    <span class="badge-chip">Super Admin</span>
+                    <span class="badge-chip">Grand Palace Hotel</span>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="open-edit-modal-btn" onclick="openProfileModal()">
+            ✏️ Edit Profile Details
+        </button>
+    </div>
+
+    <!-- ================= Read-Only Profile Display Cards ================= -->
+    <div class="profile-cards-grid">
+
+        <!-- Personal Details Card -->
+        <div class="info-card">
+            <div class="card-header-bar">
+                <div class="card-header-icon">👤</div>
+                <h3>Personal & Contact Details</h3>
+            </div>
+
+            <div class="data-row">
+                <span class="data-label">First Name</span>
+                <span class="data-value" id="valFirstName">Administrator</span>
+            </div>
+
+            <div class="data-row">
+                <span class="data-label">Last Name</span>
+                <span class="data-value" id="valLastName">Manager</span>
+            </div>
+
+            <div class="data-row">
+                <span class="data-label">Email Address</span>
+                <span class="data-value" id="valEmail">admin@grandhotel.com</span>
+            </div>
+
+            <div class="data-row">
+                <span class="data-label">Phone Number</span>
+                <span class="data-value" id="valPhone">+1 (555) 234-5678</span>
+            </div>
+        </div>
+
+        <!-- Account & Security Card -->
+        <div class="info-card">
+            <div class="card-header-bar">
+                <div class="card-header-icon">🛡️</div>
+                <h3>Account & Role Information</h3>
+            </div>
+
+            <div class="data-row">
+                <span class="data-label">User Role</span>
+                <span class="data-value">Super Administrator</span>
+            </div>
+
+            <div class="data-row">
+                <span class="data-label">Assigned Branch</span>
+                <span class="data-value">Grand Palace Hotel</span>
+            </div>
+
+            <div class="data-row">
+                <span class="data-label">Account Status</span>
+                <span class="data-value"><span class="status-badge-active">Active</span></span>
+            </div>
+
+            <div class="data-row">
+                <span class="data-label">Password</span>
+                <span class="data-value">••••••••••••</span>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= Edit Profile Modal Popup ================= -->
+<div class="profile-modal-backdrop" id="profileEditModal">
+    <div class="modal-box">
+        <div class="modal-box-header">
+            <h3>✏️ Edit Profile Information</h3>
+            <button class="modal-close-btn" onclick="closeProfileModal()">&times;</button>
+        </div>
+
+        <form id="editProfileForm" onsubmit="saveProfileChanges(event)">
+            {% csrf_token %}
+            <div class="modal-box-body">
+
+                <div class="form-group-row">
+                    <div class="form-field-group">
+                        <label>First Name</label>
+                        <input type="text" id="editFirstName" class="modal-input" value="Administrator" required>
+                    </div>
+                    <div class="form-field-group">
+                        <label>Last Name</label>
+                        <input type="text" id="editLastName" class="modal-input" value="Manager" required>
+                    </div>
+                </div>
+
+                <div class="form-group-row">
+                    <div class="form-field-group">
+                        <label>Email Address</label>
+                        <input type="email" id="editEmail" class="modal-input" value="admin@grandhotel.com" required>
+                    </div>
+                    <div class="form-field-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="editPhone" class="modal-input" value="+1 (555) 234-5678" required>
+                    </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 6px 0;">
+
+                <div class="form-field-group">
+                    <label>Current Password (To Confirm Changes)</label>
+                    <input type="password" id="editCurrentPassword" class="modal-input"
+                        placeholder="Enter current password">
+                </div>
+
+                <div class="form-group-row">
+                    <div class="form-field-group">
+                        <label>New Password (Optional)</label>
+                        <input type="password" id="editNewPassword" class="modal-input" placeholder="New password">
+                    </div>
+                    <div class="form-field-group">
+                        <label>Confirm New Password</label>
+                        <input type="password" id="editConfirmPassword" class="modal-input"
+                            placeholder="Re-enter new password">
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-box-footer">
+                <button type="button" class="btn btn-light" onclick="closeProfileModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">💾 Save Profile Details</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openProfileModal() {
+        // Pre-fill modal fields with current values
+        document.getElementById("editFirstName").value = document.getElementById("valFirstName").innerText;
+        document.getElementById("editLastName").value = document.getElementById("valLastName").innerText;
+        document.getElementById("editEmail").value = document.getElementById("valEmail").innerText;
+        document.getElementById("editPhone").value = document.getElementById("valPhone").innerText;
+
+        document.getElementById("profileEditModal").classList.add("active");
+    }
+
+    function closeProfileModal() {
+        document.getElementById("profileEditModal").classList.remove("active");
+    }
+
+    function saveProfileChanges(event) {
+        event.preventDefault();
+
+        const fname = document.getElementById("editFirstName").value;
+        const lname = document.getElementById("editLastName").value;
+        const email = document.getElementById("editEmail").value;
+        const phone = document.getElementById("editPhone").value;
+        const newPass = document.getElementById("editNewPassword").value;
+        const confirmPass = document.getElementById("editConfirmPassword").value;
+
+        if (newPass || confirmPass) {
+            if (newPass !== confirmPass) {
+                alert("New password and confirm password do not match!");
+                return;
+            }
+        }
+
+        // Real-time DOM updates
+        document.getElementById("valFirstName").innerText = fname;
+        document.getElementById("valLastName").innerText = lname;
+        document.getElementById("valEmail").innerText = email;
+        document.getElementById("valPhone").innerText = phone;
+
+        document.getElementById("dispFullName").innerText = `${fname} ${lname}`;
+        document.getElementById("dispEmail").innerText = `${email} • Joined January 2024`;
+        document.getElementById("avatarDisplay").innerText = fname.charAt(0).toUpperCase();
+
+        closeProfileModal();
+        alert("Profile updated successfully!");
+    }
+</script>
+
+{% endblock %}

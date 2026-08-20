@@ -1,0 +1,79 @@
+{% extends 'Pms_app/admin/base.html' %}
+{% load static %}
+
+{% block title %}Payments | Admin Portal{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'Pms_app/css/payments.css' %}">
+{% endblock %}
+
+{% block header_title %}Transactions & Payments{% endblock %}
+
+{% block content %}
+<div class="payments-summary">
+    <div class="card">
+        <p style="font-size: 12px; color: var(--text-secondary);">Today's Collections</p>
+        <h3 style="font-size: 22px; margin-top: 4px; color: var(--accent-green);">$3,450.00</h3>
+    </div>
+    <div class="card">
+        <p style="font-size: 12px; color: var(--text-secondary);">Pending Invoices</p>
+        <h3 style="font-size: 22px; margin-top: 4px; color: var(--accent-orange);">$1,200.00</h3>
+    </div>
+    <div class="card">
+        <p style="font-size: 12px; color: var(--text-secondary);">Refunded Amount</p>
+        <h3 style="font-size: 22px; margin-top: 4px; color: var(--accent-red);">$150.00</h3>
+    </div>
+</div>
+
+<div class="card">
+    <div class="section-header">
+        <h2>Payment History</h2>
+        <p>Recent payment transactions processed across all rooms</p>
+    </div>
+
+    <div class="table-container">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Txn ID</th>
+                    <th>Booking Ref</th>
+                    <th>Guest Name</th>
+                    <th>Payment Method</th>
+                    <th>Date & Time</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#TXN-8801</td>
+                    <td>#BK-1001</td>
+                    <td>Alex Morgan</td>
+                    <td>Credit Card (Visa)</td>
+                    <td>06 Aug 2026 10:30 AM</td>
+                    <td>$720.00</td>
+                    <td><span class="badge badge-success">Completed</span></td>
+                </tr>
+                <tr>
+                    <td>#TXN-8802</td>
+                    <td>#BK-1002</td>
+                    <td>Sophia Chen</td>
+                    <td>MasterCard</td>
+                    <td>06 Aug 2026 11:15 AM</td>
+                    <td>$500.00</td>
+                    <td><span class="badge badge-warning">Deposit Paid</span></td>
+                </tr>
+                <tr>
+                    <td>#TXN-8803</td>
+                    <td>#BK-1003</td>
+                    <td>Michael Scott</td>
+                    <td>Cash</td>
+                    <td>05 Aug 2026 04:20 PM</td>
+                    <td>$120.00</td>
+                    <td><span class="badge badge-danger">Refunded</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

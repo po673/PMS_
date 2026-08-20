@@ -1,0 +1,174 @@
+{% extends 'Pms_app/admin/base.html' %}
+{% load static %}
+
+{% block title %}Add Room Category | Admin Portal{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'Pms_app/css/add_hotel.css' %}?v=15">
+{% endblock %}
+
+{% block header_title %}Add Room Category{% endblock %}
+
+{% block content %}
+
+<div class="hotel-form-wrapper">
+
+    <!-- PAGE HEADER BANNER -->
+    <div class="page-title">
+        <div>
+            <span class="page-label">ROOM CATEGORIES SETUP</span>
+            <h2>Add New Room Category</h2>
+            <p>Define new room category tier, pricing, capacity allowance and category amenities.</p>
+        </div>
+
+        <a href="{% url 'admin-room-category' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Categories
+        </a>
+    </div>
+
+    <!-- Display Validation Errors if Any -->
+    {% if form.errors %}
+    <div class="alert alert-danger" style="color: red; margin-bottom: 20px;">
+        Please check the errors below and try again.
+        {{ form.errors }}
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'add-room-category' %}">
+        {% csrf_token %}
+
+        <!-- ================= 1. CATEGORY PRIMARY DETAILS ================= -->
+        <div class="form-card">
+            <div class="card-title">
+                <div class="section-icon">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <div>
+                    <h3>Category Information</h3>
+                    <p>Pricing, category name, code & guest capacity</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="{{ form.hotel.id_for_label }}">Select Hotel <span>*</span></label>
+                    {{ form.hotel }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.category_name.id_for_label }}">Category Name <span>*</span></label>
+                    {{ form.category_name }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.category_code.id_for_label }}">Category Code <span>*</span></label>
+                    {{ form.category_code }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.base_nightly_rate.id_for_label }}">Base Nightly Rate ($) <span>*</span></label>
+                    {{ form.base_nightly_rate }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.max_guest_capacity.id_for_label }}">Max Guest Capacity <span>*</span></label>
+                    {{ form.max_guest_capacity }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.total_rooms.id_for_label }}">Total Rooms in Category <span>*</span></label>
+                    {{ form.total_rooms }}
+                </div>
+
+                <div class="form-group form-grid-full">
+                    <label for="{{ form.category_description.id_for_label }}">Category Description</label>
+                    {{ form.category_description }}
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 2. INCLUDED CATEGORY AMENITIES ================= -->
+        <div class="form-card">
+            <div class="card-title">
+                <div class="section-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div>
+                    <h3>Included Category Amenities</h3>
+                    <p>Standard features included for all rooms in this category</p>
+                </div>
+            </div>
+
+            <div class="facilities-grid">
+                <label class="facility-item">
+                    <input type="checkbox" name="category_amenities" value="wifi" checked>
+                    <span class="checkmark"></span>
+                    <i class="fas fa-wifi"></i>
+                    <span>High-Speed Wi-Fi</span>
+                </label>
+
+                <label class="facility-item">
+                    <input type="checkbox" name="category_amenities" value="ac" checked>
+                    <span class="checkmark"></span>
+                    <i class="fas fa-snowflake"></i>
+                    <span>Air Conditioning</span>
+                </label>
+
+                <label class="facility-item">
+                    <input type="checkbox" name="category_amenities" value="tv" checked>
+                    <span class="checkmark"></span>
+                    <i class="fas fa-tv"></i>
+                    <span>Smart Flat Screen TV</span>
+                </label>
+
+                <label class="facility-item">
+                    <input type="checkbox" name="category_amenities" value="minibar">
+                    <span class="checkmark"></span>
+                    <i class="fas fa-glass-martini-alt"></i>
+                    <span>Mini Bar & Drinks</span>
+                </label>
+
+                <label class="facility-item">
+                    <input type="checkbox" name="category_amenities" value="balcony" checked>
+                    <span class="checkmark"></span>
+                    <i class="fas fa-mountain"></i>
+                    <span>Ocean View Balcony</span>
+                </label>
+
+                <label class="facility-item">
+                    <input type="checkbox" name="category_amenities" value="breakfast">
+                    <span class="checkmark"></span>
+                    <i class="fas fa-coffee"></i>
+                    <span>Free Breakfast</span>
+                </label>
+
+                <label class="facility-item">
+                    <input type="checkbox" name="category_amenities" value="pool">
+                    <span class="checkmark"></span>
+                    <i class="fas fa-swimming-pool"></i>
+                    <span>Pool & Gym Access</span>
+                </label>
+
+                <label class="facility-item">
+                    <input type="checkbox" name="category_amenities" value="jacuzzi" checked>
+                    <span class="checkmark"></span>
+                    <i class="fas fa-hot-tub"></i>
+                    <span>Luxury Jacuzzi Bath</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- ================= FORM BUTTONS ================= -->
+        <div class="form-buttons">
+            <a href="{% url 'admin-room-category' %}" class="btn btn-light">Cancel</a>
+            <button type="reset" class="btn btn-reset">Reset</button>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-check"></i> Save Category
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

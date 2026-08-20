@@ -1,0 +1,112 @@
+{% extends 'Pms_app/admin/base.html' %}
+{% load static %}
+
+{% block title %}Create New Role | Admin Portal{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'Pms_app/css/add_staff_roles.css' %}?v=5">
+{% endblock %}
+
+{% block header_title %}Create & Define System Role{% endblock %}
+
+{% block content %}
+<div class="staff-form-container">
+
+    <!-- Page Header -->
+    <div class="page-title">
+        <div>
+            <h2>Create New Access Role</h2>
+            <p>Define role title, description, category access, and permission scope for staff members.</p>
+        </div>
+
+        <a href="{% url 'admin-roles-permissions' %}" class="back-btn" style="text-decoration:none;">
+            <i class="fas fa-arrow-left"></i> Back to Roles & Permissions
+        </a>
+    </div>
+
+    <!-- ROLE CREATION FORM -->
+    <form method="POST" action="{% url 'add-staff-roles' %}">
+        {% csrf_token %}
+
+        <!-- ================= 1. Role Primary Information ================= -->
+        <div class="form-card">
+            <div class="card-title">
+                <span>🛡️</span>
+                <h3>Role Information</h3>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Select Hotel Property *</label>
+                    <select name="hotel" class="form-control" required>
+                        <option value="">Choose Hotel</option>
+                        {% for h in hotels %}
+                        <option value="{{ h.id }}" {% if forloop.first %}selected{% endif %}>{{ h.hotel_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Role Description & Responsibilities</label>
+                <textarea name="description" class="form-control" rows="3" placeholder="Describe key duties, shift coverage, and access rights..."></textarea>
+            </div>
+        </div>
+
+        <!-- ================= 2. Room Category Scope ================= -->
+        <div class="form-card">
+            <div class="card-head">
+                <div class="card-icon"><i class="fas fa-bed"></i></div>
+                <div>
+                    <h2>Assigned Room Categories</h2>
+                    <p>Select which room categories this staff role has operational access to manage</p>
+                </div>
+            </div>
+
+            <div class="category-selection-grid">
+                {% for cat in categories %}
+                <label class="category-checkbox-card">
+                    <input type="checkbox" name="assigned_room_categories" value="{{ cat.id }}" checked>
+                    <div class="cat-card-info">
+                        <strong>{{ cat.category_name }}</strong>
+                        <span>Code: {{ cat.category_code }} | Rate: ₹{{ cat.base_nightly_rate }}/night</span>
+                    </div>
+                </label>
+                {% empty %}
+                <p style="color:#64748b; font-size:14px;">No room categories configured yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- ================= 3. Permission Scope ================= -->
+        <div class="form-card">
+            <div class="card-head">
+                <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                <div>
+                    <h2>System Action Permissions</h2>
+                    <p>Check the capabilities permitted for staff members with this role</p>
+                </div>
+            </div>
+
+            <div class="permissions-grid">
+                <label><input type="checkbox" name="permissions" value="update_room_status" checked> <i class="fas fa-broom" style="color:#64748b; margin-right:4px;"></i> Update Cleaning & Room Status</label>
+                <label><input type="checkbox" name="permissions" value="report_maintenance" checked> <i class="fas fa-tools" style="color:#64748b; margin-right:4px;"></i> Report Maintenance & Inspection</label>
+                <label><input type="checkbox" name="permissions" value="room_key_access" checked> <i class="fas fa-key" style="color:#64748b; margin-right:4px;"></i> Room Key Access Authorization</label>
+                <label><input type="checkbox" name="permissions" value="manage_inventory"> <i class="fas fa-boxes" style="color:#64748b; margin-right:4px;"></i> Manage Inventory & Amenities</label>
+                <label><input type="checkbox" name="permissions" value="view_reservations" checked> <i class="fas fa-clipboard-list" style="color:#64748b; margin-right:4px;"></i> View Reservations & Bookings</label>
+                <label><input type="checkbox" name="permissions" value="process_payments"> <i class="fas fa-credit-card" style="color:#64748b; margin-right:4px;"></i> Process Payments & Invoices</label>
+                <label><input type="checkbox" name="permissions" value="manage_staff"> <i class="fas fa-users-cog" style="color:#64748b; margin-right:4px;"></i> Manage Staff Members</label>
+                <label><input type="checkbox" name="permissions" value="access_reports"> <i class="fas fa-chart-bar" style="color:#64748b; margin-right:4px;"></i> Access Reports & Analytics</label>
+            </div>
+        </div>
+
+        <!-- ================= Form Action Buttons ================= -->
+        <div class="form-buttons">
+            <a href="{% url 'admin-roles-permissions' %}" class="btn btn-light" style="text-decoration:none;">Cancel</a>
+            <button type="submit" class="btn btn-primary">Save Role to Database</button>
+        </div>
+
+    </form>
+
+</div>
+{% endblock %}

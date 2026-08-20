@@ -1,0 +1,79 @@
+{% extends 'Pms_app/admin/base.html' %}
+{% load static %}
+
+{% block title %}Hotel Details | Admin Portal{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'Pms_app/css/hotel_details.css' %}">
+{% endblock %}
+
+{% block header_title %}Hotel Account Details{% endblock %}
+
+{% block content %}
+<div class="card hotel-form-container">
+    <div class="section-header">
+        <h2>General & Credentials Information</h2>
+        <p>Manage your hotel identity, credentials, and administrator details</p>
+    </div>
+
+    <form onsubmit="event.preventDefault();">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="hotel_name">Hotel Name</label>
+                <input type="text" id="hotel_name" class="form-control" value="Grand Palace Resort & Spa">
+            </div>
+
+            <div class="form-group">
+                <label for="hotel_code">Hotel Registration Code</label>
+                <input type="text" id="hotel_code" class="form-control" value="H-987410" readonly style="opacity: 0.7;">
+            </div>
+
+            <div class="form-group">
+                <label for="admin_username">Admin Username</label>
+                <input type="text" id="admin_username" class="form-control" value="admin_grandpalace">
+            </div>
+
+            <div class="form-group">
+                <label for="admin_password">Admin Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="admin_password" class="form-control" value="SuperSecretPass123!">
+                    <button type="button" class="password-toggle" onclick="togglePassword()">Show</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="contact_email">Official Email</label>
+                <input type="email" id="contact_email" class="form-control" value="info@grandpalace.com">
+            </div>
+
+            <div class="form-group">
+                <label for="contact_phone">Contact Phone Number</label>
+                <input type="text" id="contact_phone" class="form-control" value="+1 (555) 234-5678">
+            </div>
+
+            <div class="form-group form-grid-full">
+                <label for="hotel_address">Property Address</label>
+                <textarea id="hotel_address" class="form-control" rows="3">101 Ocean Drive, Suite 500, Miami Beach, FL 33139</textarea>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; justify-content: flex-end;">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+    </form>
+</div>
+
+<script>
+function togglePassword() {
+    const passwordInput = document.getElementById('admin_password');
+    const toggleBtn = document.querySelector('.password-toggle');
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleBtn.textContent = 'Hide';
+    } else {
+        passwordInput.type = 'password';
+        toggleBtn.textContent = 'Show';
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,518 @@
+{% extends 'Pms_app/admin/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | Admin Portal{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'Pms_app/css/dashboard.css' %}">
+{% endblock %}
+
+{% block header_title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+
+<div class="stats-grid">
+
+    <!-- Total Hotels -->
+    <div class="stat-card pink-card">
+        <div class="stat-info">
+            <p>Total Hotels</p>
+            <h3>{{ total_hotels }}</h3>
+        </div>
+        <div class="stat-icon purple"><i class="fas fa-hotel" style="color: #db2777;"></i></div>
+    </div>
+
+    <!-- Total Rooms -->
+    <div class="stat-card blue-card">
+        <div class="stat-info">
+            <p>Total Rooms</p>
+            <h3>{{ total_rooms }}</h3>
+        </div>
+        <div class="stat-icon blue"><i class="fas fa-bed" style="color: #2563eb;"></i></div>
+    </div>
+
+    <!-- Available Rooms -->
+    <div class="stat-card green-card">
+        <div class="stat-info">
+            <p>Available Rooms</p>
+            <h3>{{ available_rooms }}</h3>
+        </div>
+        <div class="stat-icon green"><i class="fas fa-check-circle" style="color: #16a34a;"></i></div>
+    </div>
+
+    <!-- Occupied Rooms -->
+    <div class="stat-card red-card">
+        <div class="stat-info">
+            <p>Occupied Rooms</p>
+            <h3>{{ occupied_rooms }}</h3>
+        </div>
+        <div class="stat-icon red"><i class="fas fa-user-check" style="color: #dc2626;"></i></div>
+    </div>
+
+    <!-- Today's Reservations -->
+    <div class="stat-card cyan-card">
+        <div class="stat-info">
+            <p>Today's Reservations</p>
+            <h3>{{ todays_reservations }}</h3>
+        </div>
+        <div class="stat-icon cyan"><i class="fas fa-calendar-check" style="color: #0284c7;"></i></div>
+    </div>
+
+    <!-- Today's Revenue -->
+    <div class="stat-card orange-card">
+        <div class="stat-info">
+            <p>Today's Revenue</p>
+            <h3>₹{{ todays_revenue|floatformat:2 }}</h3>
+        </div>
+        <div class="stat-icon orange"><i class="fas fa-rupee-sign" style="color: #ea580c;"></i></div>
+    </div>
+
+    <!-- Today's Check-In -->
+    <div class="stat-card teal-card">
+        <div class="stat-info">
+            <p>Today's Check-In</p>
+            <h3>{{ todays_check_ins }}</h3>
+        </div>
+        <div class="stat-icon teal"><i class="fas fa-sign-in-alt" style="color: #0d9488;"></i></div>
+    </div>
+
+    <!-- Today's Check-Out -->
+    <div class="stat-card purple-card">
+        <div class="stat-info">
+            <p>Today's Check-Out</p>
+            <h3>{{ todays_check_outs }}</h3>
+        </div>
+        <div class="stat-icon pink"><i class="fas fa-sign-out-alt" style="color: #db2777;"></i></div>
+    </div>
+
+</div>
+
+<!-- Row 1: Left 50% Quick Access (3 Rows x 2 Cards) | Right 50% Room Availability Pie Chart -->
+<div class="dashboard-split-row">
+
+    <!-- Left 50%: Quick Access Hub (3 Rows x 2 Cards) -->
+    <div class="split-col-50">
+        <div class="quick-access-section" style="margin-bottom:0; height:100%; display:flex; flex-direction:column;">
+            <h3 class="section-title-sm"><i class="fas fa-bolt" style="color:#f59e0b; margin-right:6px;"></i> Quick Access Operations</h3>
+            <div class="quick-access-grid-3rows" style="flex-grow:1;">
+                <a href="{% url 'admin-hotels' %}" class="quick-access-card">
+                    <div class="quick-icon-wrapper" style="background:#e0e7ff; color:#4338ca;"><i class="fas fa-hotel"></i></div>
+                    <div class="quick-info">
+                        <h4>Hotels</h4>
+                        <p>Manage properties & setup</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'admin-room-category' %}" class="quick-access-card">
+                    <div class="quick-icon-wrapper" style="background:#fef3c7; color:#b45309;"><i class="fas fa-tags"></i></div>
+                    <div class="quick-info">
+                        <h4>Categories</h4>
+                        <p>Room types & rates</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'admin-rooms-add' %}" class="quick-access-card">
+                    <div class="quick-icon-wrapper" style="background:#dcfce7; color:#15803d;"><i class="fas fa-bed"></i></div>
+                    <div class="quick-info">
+                        <h4>Rooms</h4>
+                        <p>Inventory & status</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'admin-reservations' %}" class="quick-access-card">
+                    <div class="quick-icon-wrapper" style="background:#e0f2fe; color:#0369a1;"><i class="fas fa-calendar-alt"></i></div>
+                    <div class="quick-info">
+                        <h4>Reservations</h4>
+                        <p>Bookings & check-ins</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'admin-guests' %}" class="quick-access-card">
+                    <div class="quick-icon-wrapper" style="background:#fce7f3; color:#be185d;"><i class="fas fa-user-friends"></i></div>
+                    <div class="quick-info">
+                        <h4>Guests</h4>
+                        <p>Profiles & stay log</p>
+                    </div>
+                </a>
+
+                <a href="{% url 'admin-reports' %}" class="quick-access-card">
+                    <div class="quick-icon-wrapper" style="background:#f3e8ff; color:#7e22ce;"><i class="fas fa-chart-bar"></i></div>
+                    <div class="quick-info">
+                        <h4>Reports</h4>
+                        <p>Financials & analytics</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right 50%: Room Availability Pie Chart -->
+    <div class="split-col-50">
+        <div class="dashboard-card" style="height:100%;">
+            <div class="card-header">
+                <h3>Room Availability Breakdown</h3>
+                <span>Today</span>
+            </div>
+
+            <div class="chart-container" style="height:260px;">
+                <canvas id="roomPieChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Row 2: 50% Revenue Overview | 50% Cumulative Revenue Trend -->
+<div class="dashboard-split-row" style="margin-top:24px;">
+
+    <!-- Left 50%: Revenue Overview Bar Chart -->
+    <div class="split-col-50">
+        <div class="dashboard-card" style="height:100%;">
+            <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <h3 style="margin:0;">Revenue Overview</h3>
+                    <span style="font-size:12px; color:#64748b;">Daily Revenue ({{ selected_month_label }})</span>
+                </div>
+
+                <form method="GET" action="{% url 'admin-dashboard' %}" id="monthForm">
+                    <select name="month" class="filter-select" onchange="document.getElementById('monthForm').submit();"
+                        style="padding:6px 12px; border-radius:8px; border:1px solid #cbd5e1; font-weight:600; cursor:pointer;">
+                        {% for m in available_months %}
+                        <option value="{{ m.value }}" {% if m.value == selected_month %}selected{% endif %}>
+                            {{ m.label }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </form>
+            </div>
+
+            <div class="chart-container" style="height:280px; margin-top:10px;">
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right 50%: Cumulative Revenue Trend Line Chart -->
+    <div class="split-col-50">
+        <div class="dashboard-card" style="height:100%;">
+            <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <h3 style="margin:0;">Cumulative Revenue Trend</h3>
+                    <span style="font-size:12px; color:#64748b;">Cumulative Growth ({{ selected_month_label }})</span>
+                </div>
+            </div>
+
+            <div class="chart-container" style="height:280px; margin-top:10px;">
+                <canvas id="cumulativeRevenueChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Row 3: Static Notifications & Activity Feed -->
+<div class="dashboard-split-row" style="margin-top:24px;">
+
+    <!-- Left 50%: Static Notifications Box -->
+    <div class="split-col-50">
+        <div class="dashboard-card" style="height:100%;">
+            <div class="card-header">
+                <h3><i class="fas fa-bell" style="color:#6366f1; margin-right:6px;"></i> Notifications & Alerts</h3>
+                <span class="badge-count"
+                    style="background:#ef4444; color:#fff; padding:3px 10px; border-radius:12px; font-size:12px; font-weight:700;">3
+                    New</span>
+            </div>
+
+            <div class="notifications-list" style="display:flex; flex-direction:column; gap:14px; margin-top:8px;">
+                <div class="notification-item"
+                    style="display:flex; align-items:flex-start; gap:12px; padding:12px; background:#f8fafc; border-radius:12px; border-left:4px solid #6366f1;">
+                    <div style="font-size:18px; color:#6366f1;"><i class="fas fa-concierge-bell"></i></div>
+                    <div style="flex-grow:1;">
+                        <h4 style="margin:0 0 2px 0; font-size:14px; font-weight:700; color:#1e293b;">New Booking
+                            Confirmed</h4>
+                        <p style="margin:0; font-size:12px; color:#64748b;">Guest John Doe booked Room 102 (Deluxe) for
+                            3 nights.</p>
+                        <span style="font-size:11px; color:#94a3b8; margin-top:4px; display:inline-block;">10 mins
+                            ago</span>
+                    </div>
+                </div>
+
+                <div class="notification-item"
+                    style="display:flex; align-items:flex-start; gap:12px; padding:12px; background:#f8fafc; border-radius:12px; border-left:4px solid #f59e0b;">
+                    <div style="font-size:18px; color:#f59e0b;"><i class="fas fa-tools"></i></div>
+                    <div style="flex-grow:1;">
+                        <h4 style="margin:0 0 2px 0; font-size:14px; font-weight:700; color:#1e293b;">Maintenance
+                            Required</h4>
+                        <p style="margin:0; font-size:12px; color:#64748b;">AC maintenance scheduled for Executive Suite
+                            204.</p>
+                        <span style="font-size:11px; color:#94a3b8; margin-top:4px; display:inline-block;">1 hour
+                            ago</span>
+                    </div>
+                </div>
+
+                <div class="notification-item"
+                    style="display:flex; align-items:flex-start; gap:12px; padding:12px; background:#f8fafc; border-radius:12px; border-left:4px solid #10b981;">
+                    <div style="font-size:18px; color:#10b981;"><i class="fas fa-credit-card"></i></div>
+                    <div style="flex-grow:1;">
+                        <h4 style="margin:0 0 2px 0; font-size:14px; font-weight:700; color:#1e293b;">Payment Received
+                        </h4>
+                        <p style="margin:0; font-size:12px; color:#64748b;">₹4,500 payment received for Reservation
+                            #RES-8921.</p>
+                        <span style="font-size:11px; color:#94a3b8; margin-top:4px; display:inline-block;">2 hours
+                            ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right 50%: Recent Operations Activity Log -->
+    <div class="split-col-50">
+        <div class="dashboard-card" style="height:100%;">
+            <div class="card-header">
+                <h3><i class="fas fa-list-alt" style="color:#64748b; margin-right:6px;"></i> Operations Activity Log</h3>
+                <span style="font-size:12px; color:#64748b;">Live Updates</span>
+            </div>
+
+            <div class="activity-feed" style="display:flex; flex-direction:column; gap:14px; margin-top:3px;">
+                <div class="activity-item"
+                    style="display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid #f1f5f9;">
+                    <div
+                        style="width:36px; height:36px; border-radius:50%; background:#e0e7ff; color:#4338ca; display:flex; align-items:center; justify-content:center; font-size:15px;">
+                        <i class="fas fa-key"></i></div>
+                    <div style="flex-grow:1;">
+                        <h4 style="margin:0 0 2px 0; font-size:13px; font-weight:700; color:#1e293b;">Check-In Completed
+                        </h4>
+                        <p style="margin:0; font-size:11px; color:#64748b;">Room 305 handed over to Guest Robert Smith.
+                        </p>
+                    </div>
+                    <span style="font-size:11px; font-weight:600; color:#64748b;">12:45 PM</span>
+                </div>
+
+                <div class="activity-item"
+                    style="display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid #f1f5f9;">
+                    <div
+                        style="width:36px; height:36px; border-radius:50%; background:#dcfce7; color:#15803d; display:flex; align-items:center; justify-content:center; font-size:15px;">
+                        <i class="fas fa-broom"></i></div>
+                    <div style="flex-grow:1;">
+                        <h4 style="margin:0 0 2px 0; font-size:13px; font-weight:700; color:#1e293b;">Housekeeping
+                            Completed</h4>
+                        <p style="margin:0; font-size:11px; color:#64748b;">Room 108 cleaned and marked AVAILABLE.</p>
+                    </div>
+                    <span style="font-size:11px; font-weight:600; color:#64748b;">11:30 AM</span>
+                </div>
+
+                <div class="activity-item" style="display:flex; align-items:center; gap:12px; padding:10px 0;">
+                    <div
+                        style="width:36px; height:36px; border-radius:50%; background:#fef3c7; color:#b45309; display:flex; align-items:center; justify-content:center; font-size:15px;">
+                        <i class="fas fa-clipboard-list"></i></div>
+                    <div style="flex-grow:1;">
+                        <h4 style="margin:0 0 2px 0; font-size:13px; font-weight:700; color:#1e293b;">Category Price
+                            Updated</h4>
+                        <p style="margin:0; font-size:11px; color:#64748b;">Suite category rate updated to ₹3,500/night.
+                        </p>
+                    </div>
+                    <span style="font-size:11px; font-weight:600; color:#64748b;">09:15 AM</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Dynamic Chart Data from Django Backend
+    const roomAvailabilityData = {{ room_availability_data| safe }};
+    const monthlyRevenueLabels = {{ monthly_revenue_labels| safe }};
+    const monthlyRevenueData = {{ monthly_revenue_data| safe }};
+    const cumRevenueLabels = {{ cum_revenue_labels| safe }};
+    const cumRevenueData = {{ cum_revenue_data| safe }};
+
+
+    // Room Availability Pie Chart
+    new Chart(document.getElementById("roomPieChart"), {
+        type: "pie",
+        data: {
+            labels: ["Occupied", "Available", "Maintenance", "Reserved"],
+            datasets: [{
+                data: roomAvailabilityData,
+                backgroundColor: [
+                    "#6366F1",
+                    "#22C55E",
+                    "#EF4444",
+                    "#F59E0B"
+                ],
+                borderWidth: 2,
+                borderColor: "#fff"
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: "bottom",
+                    labels: {
+                        padding: 20,
+                        usePointStyle: true,
+                        pointStyle: "circle"
+                    }
+                }
+            }
+        }
+    });
+
+    // Revenue Overview Chart (Gradient Bars & Smooth Tooltips)
+    const revCanvas = document.getElementById("revenueChart");
+    const revCtx = revCanvas.getContext("2d");
+
+    let barGradient = revCtx.createLinearGradient(0, 0, 0, 280);
+    barGradient.addColorStop(0, "#6366f1");
+    barGradient.addColorStop(1, "#3b82f6");
+
+    new Chart(revCanvas, {
+        type: "bar",
+        data: {
+            labels: monthlyRevenueLabels,
+            datasets: [{
+                label: "Daily Revenue (₹)",
+                data: monthlyRevenueData,
+                backgroundColor: barGradient,
+                hoverBackgroundColor: "#4f46e5",
+                borderRadius: 6,
+                borderSkipped: false,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    backgroundColor: "#0f172a",
+                    titleColor: "#f8fafc",
+                    bodyColor: "#38bdf8",
+                    padding: 12,
+                    cornerRadius: 8,
+                    displayColors: false,
+                    callbacks: {
+                        label: function (context) {
+                            return "Revenue: ₹" + context.raw.toLocaleString("en-IN");
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        color: "#64748b",
+                        font: { size: 11, weight: "600" }
+                    }
+                },
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: "rgba(226, 232, 240, 0.6)",
+                        drawBorder: false
+                    },
+                    ticks: {
+                        color: "#64748b",
+                        font: { size: 11 },
+                        callback: function (value) {
+                            return "₹" + value.toLocaleString("en-IN");
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // Cumulative Revenue Trend (Sleek Area Line Chart with NO DOTS)
+    const cumCanvas = document.getElementById("cumulativeRevenueChart");
+    const cumCtx = cumCanvas.getContext("2d");
+
+    let lineGradient = cumCtx.createLinearGradient(0, 0, 0, 280);
+    lineGradient.addColorStop(0, "rgba(99, 102, 241, 0.35)");
+    lineGradient.addColorStop(1, "rgba(99, 102, 241, 0.0)");
+
+    new Chart(cumCanvas, {
+        type: "line",
+        data: {
+            labels: cumRevenueLabels,
+            datasets: [{
+                label: "Cumulative Revenue",
+                data: cumRevenueData,
+                borderColor: "#6366f1",
+                borderWidth: 3,
+                backgroundColor: lineGradient,
+                fill: true,
+                tension: 0.35,
+                pointRadius: 0,            // REMOVE DOTS
+                pointHoverRadius: 6,       // Show subtle dot on hover only
+                pointHoverBackgroundColor: "#6366f1",
+                pointHoverBorderColor: "#ffffff",
+                pointHoverBorderWidth: 2,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                intersect: false,
+                mode: "index"
+            },
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    backgroundColor: "#0f172a",
+                    titleColor: "#f8fafc",
+                    bodyColor: "#818cf8",
+                    padding: 12,
+                    cornerRadius: 8,
+                    displayColors: false,
+                    callbacks: {
+                        label: function (context) {
+                            return "Cumulative: ₹" + context.raw.toLocaleString("en-IN");
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        color: "#64748b",
+                        font: { size: 11, weight: "600" }
+                    }
+                },
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: "rgba(226, 232, 240, 0.6)",
+                        drawBorder: false
+                    },
+                    ticks: {
+                        color: "#64748b",
+                        font: { size: 11 },
+                        callback: function (value) {
+                            return "₹" + value.toLocaleString("en-IN");
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+{% endblock %}
